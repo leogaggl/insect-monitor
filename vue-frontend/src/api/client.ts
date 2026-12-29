@@ -300,7 +300,7 @@ export function upload<T>(
           (payload as ApiErrorShape | null)?.message ??
           (isGatewayStatus(xhr.status)
             ? t('api.unreachableStatus', { hint: backendUnreachableHint(), status: xhr.status })
-            : `上传失败（HTTP ${xhr.status}）`),
+            : t('api.uploadFailedStatus', { status: xhr.status })),
         unauthorized: xhr.status === 401,
         raw: payload
       } satisfies NormalizedError)
@@ -309,7 +309,7 @@ export function upload<T>(
     xhr.onerror = () => {
       reject({
         status: null,
-        message: '上传过程中网络中断',
+        message: t('api.uploadNetworkError'),
         unauthorized: false,
         raw: null
       } satisfies NormalizedError)
@@ -318,7 +318,7 @@ export function upload<T>(
     xhr.ontimeout = () => {
       reject({
         status: null,
-        message: '上传超时',
+        message: t('api.uploadTimeout'),
         unauthorized: false,
         raw: null
       } satisfies NormalizedError)
@@ -327,7 +327,7 @@ export function upload<T>(
     xhr.onabort = () => {
       reject({
         status: null,
-        message: '上传已取消',
+        message: t('api.uploadCancelled'),
         unauthorized: false,
         raw: null
       } satisfies NormalizedError)

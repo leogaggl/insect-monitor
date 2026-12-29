@@ -20,7 +20,11 @@ const zhCN = {
       '无法连接后端服务。请确认已运行 start_all.py，且 8000 端口未被占用；若使用单端口模式，请确认已在 vue-frontend 下执行 npm run build 生成 dist。',
     unreachableStatus: '{hint}（HTTP {status}）',
     timeout: '请求超时，请检查后端服务是否运行',
-    requestFailed: '请求失败'
+    requestFailed: '请求失败',
+    uploadFailedStatus: '上传失败（HTTP {status}）',
+    uploadNetworkError: '上传过程中网络中断',
+    uploadTimeout: '上传超时',
+    uploadCancelled: '上传已取消'
   },
   nav: {
     label: '主导航',

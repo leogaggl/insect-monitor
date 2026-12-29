@@ -51,7 +51,7 @@ const classCount = computed(() => health.value?.class_count ?? 0)
 /** 后端回退原因：非空说明配置的推理后端没生效 */
 const fallbackReason = computed(() => health.value?.fallback_reason ?? null)
 
-const localHealthError = ref<string | null>(null)
+const showHealthError = ref(false)
 
 function openAvatarPicker(): void {
   avatarInput.value?.click()
@@ -147,9 +147,9 @@ async function onLogout(): Promise<void> {
 }
 
 async function refreshHealth(): Promise<void> {
-  localHealthError.value = null
+  showHealthError.value = false
   await models.loadHealth()
-  if (models.healthError) localHealthError.value = models.healthError
+  showHealthError.value = models.healthError !== null
   await models.loadRegistry(true)
 }
 
@@ -273,10 +273,10 @@ onMounted(async () => {
       </header>
 
       <ErrorBanner
-        v-if="localHealthError"
-        :message="localHealthError"
+        v-if="showHealthError && models.healthError"
+        :message="models.healthError"
         title="无法读取 /api/health"
-        @close="localHealthError = null"
+        @close="showHealthError = false"
       />
 
       <div class="settings-view__groups">

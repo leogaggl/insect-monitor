@@ -16,7 +16,11 @@ const en: MessageSchema = {
       'Cannot connect to the backend. Check that start_all.py is running and port 8000 is not in use by something else. In single-port mode, also check that you have run npm run build in vue-frontend to create dist.',
     unreachableStatus: '{hint} (HTTP {status})',
     timeout: 'The request timed out. Check that the backend is running',
-    requestFailed: 'Request failed'
+    requestFailed: 'Request failed',
+    uploadFailedStatus: 'Upload failed (HTTP {status})',
+    uploadNetworkError: 'The network connection was lost during the upload',
+    uploadTimeout: 'The upload timed out',
+    uploadCancelled: 'Upload cancelled'
   },
   nav: {
     label: 'Main navigation',

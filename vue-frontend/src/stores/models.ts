@@ -1,8 +1,9 @@
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { t } from '@/i18n'
 import { listModels, selectModel as selectModelApi, uploadModel as uploadModelApi } from '@/api/models'
 import { health as healthApi } from '@/api/system'
+import { normalizeError } from '@/api/client'
 import { notifyApiError, notifySuccess } from '@/utils/notify'
 import type { HealthOut, ModelOut } from '@/types'
 
@@ -128,7 +129,11 @@ export const useModelsStore = defineStore('models', () => {
 
   const health = ref<HealthOut | null>(null)
   const healthLoading = ref(false)
-  const healthError = ref<string | null>(null)
+  /** Keep the error itself, not its text, so the message follows the current language. */
+  const healthFailure = shallowRef<{ raw: unknown } | null>(null)
+  const healthError = computed<string | null>(() =>
+    healthFailure.value ? normalizeError(healthFailure.value.raw).message : null
+  )
   const lastHealthAt = ref<number | null>(null)
 
   let pollTimer: number | null = null
@@ -138,13 +143,13 @@ export const useModelsStore = defineStore('models', () => {
     try {
       const result = await healthApi()
       health.value = result
-      healthError.value = null
+      healthFailure.value = null
       lastHealthAt.value = Date.now()
       if (result.model_loaded && result.model_path) currentPath.value = result.model_path
       return result
     } catch (err) {
       health.value = null
-      healthError.value = (err as { message?: string })?.message ?? '无法连接后端'
+      healthFailure.value = { raw: normalizeError(err).raw }
       return null
     } finally {
       healthLoading.value = false

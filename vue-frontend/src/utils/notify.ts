@@ -34,7 +34,7 @@ export function notifyError(message: string): void {
 export function notifyApiError(error: unknown, skipUnauthorized = true): string {
   const candidate = error as Partial<NormalizedError> | null
   if (candidate && typeof candidate === 'object' && 'message' in candidate) {
-    const message = String(candidate.message ?? '请求失败')
+    const message = String(candidate.message ?? t('api.requestFailed'))
     if (skipUnauthorized && candidate.unauthorized === true) return message
     notifyError(message)
     return message

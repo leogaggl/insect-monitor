@@ -584,6 +584,7 @@ async function onRegister(): Promise<void> {
     position: absolute;
     top: 20px;
     right: 24px;
+    z-index: 1;
   }
 
   &__panel {
@@ -773,11 +774,19 @@ async function onRegister(): Promise<void> {
   }
 
   .login-view__panel {
-    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
     padding: 8px 20px 36px;
     background: transparent;
     backdrop-filter: none;
     border-left: none;
+  }
+
+  /* In normal flow here: the card fills the panel and would cover the switcher */
+  .login-view__lang {
+    position: static;
+    align-self: flex-end;
   }
 
   .login-view__form-card {

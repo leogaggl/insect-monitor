@@ -63,6 +63,7 @@ export const elementLocale = computed(() => ELEMENT_LOCALES[locale.value])
 
 /** Keep <html lang> in step for screen readers and browser translation. */
 function syncDocumentLang(): void {
+  if (typeof document === 'undefined') return
   document.documentElement.lang = locale.value
 }
 
