@@ -15,7 +15,7 @@ flowchart LR
         tracking["Tracking: IoU within a frame + counting by cross-image registration (P4, optional)"]
         framing["Framing: results + environment + seq (saved locally first)"]
         agent["Edge agent<br/>Primary: Wi-Fi / 4G<br/>Backup: LoRa outbox"]
-        cache["Local cache + image retention (storage watermark)"]
+        cache["Local cache + image retention (storage usage threshold)"]
         health["Device health: RSSI / SNR / packet loss / clock offset"]
         pairing["Pairing and security: pairing code + Ed25519 device verification"]
         capture --> perception --> gate --> tracking --> framing --> agent --> cache --> health
@@ -37,9 +37,9 @@ flowchart LR
         service["Service layer: detection / tasks / alerts / report export"]
         data["Data layer: SQLite WAL<br/>9 tables + 2 new (LoRa / environment)"]
         presentation["Presentation layer: Vue 3 central UI / mobile web (H5) / mini program / APK"]
-        observability["Observability: link health · storage watermark · model version"]
+        observability["Observability: link health · storage usage threshold · model version"]
         security["Security: ownership check (404) · session revocation (tv)"]
-        crosscutting["Cross-cutting: UTC throughout · audit hash chain · scope statement (no guarantee for unknown classes)"]
+        crosscutting["Cross-cutting: UTC throughout · scope statement (no guarantee for unknown classes)"]
         deployment["Deployment: central computer / standalone edge device (edge_mode)"]
         access --> service --> data --> presentation --> observability
         observability ~~~ security ~~~ crosscutting ~~~ deployment
